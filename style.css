@@ -1,6 +1,8 @@
 /* Basic Styling */
 * {
     box-sizing: border-box;
+    /*margin: 0;*/
+    padding: 0;
 }
 
 body {
@@ -30,6 +32,10 @@ a:hover {
     justify-content: space-between;
 }
 
+nav a:hover{
+    color: blue;
+}
+
 .topbar a {
     color: white;
 }
@@ -41,6 +47,10 @@ header {
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #ddd;
+}
+
+.web-color{
+    color: #4a9a2e;
 }
 
 .logo {
@@ -59,9 +69,29 @@ nav a {
 
 /* Main Container */
 .wrap {
-    max-width: 860px;
+    max-width: 1200px;
     margin: auto;
     padding: 20px;
+}
+
+.main-area{
+    justify-content: space-between; 
+    height: auto;
+    display: flex;
+    max-width: 1200px;
+}
+
+.main-area-content{
+    max-width: 300px;
+}
+
+.main-area-img{
+    max-width: 300px;
+    img{
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
 }
 
 /* Title */
@@ -91,17 +121,41 @@ h1 {
     margin-bottom: 25px;
 }
 
+.main-hero{
+    border-bottom: 1px solid #d0d0d0 ;
+}
+
 /* Table of Contents */
 .toc {
     background: #f7f9fb;
     padding: 20px;
+    /*border: 1px solid #ddd;
+    border-radius: 12px;*/
+    position: relative;
+    height: auto;
+    max-width: 300px;
+}
+
+.question {
+    max-width: 300px;
+}
+
+.toc-area{
+    max-width: 300px;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+.toc-area__content {
+    padding: 20px;
+    background: #f7f9fb;
     border: 1px solid #ddd;
     border-radius: 12px;
-    overflow-y: auto;
-    overflow-x: hidden;
     position: relative;
-    margin-left: -10px;
-    margin-right: 600px;
+    height: auto;
+    margin-top: auto;
+    margin-left: -26px;
+    max-width: 300px;
 }
 
 .toc-spacer {
@@ -114,21 +168,32 @@ h1 {
 
 .container{
     display: flex;
-    justify-content: center;  
-    align-items: center;
+    justify-content: space-between; 
+    /*align-items: center;*/
+    gap: 20px;
     width: 100%;
+    max-width: 1200px;
+}
+
+.container .toc-area,.concept,.contact-form {
+    flex: 1;
+    min-width: 0;
 }
 
 .concept {
     height: 60vh;
-    width: 65%;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 20px;
+   /* padding: 20px;*/
+    align-items: center;
     margin:40px auto;
     position: relative;
-    margin-top: -520px;
-    margin-left: 280px;
+    max-width: 600px;
+}
+
+.contact-form{
+    max-width: 300px;
+    margin: 40px auto;
 }
 
 .concept__content {
@@ -156,8 +221,8 @@ h1 {
 }
 
 @media (max-width: 768px) {
-    .concept,.container,.cta {
-        width: 95%;
+    .concept,.container,.cta,.toc-area,.toc-area__content,.toc,.question {
+        width: 100%;
         height: auto;
         margin: 20px auto;
         padding: 15px;
@@ -165,9 +230,20 @@ h1 {
 }
 
 @media (max-width: 480px) {
-    .concept,.container,.cta {
+    .concept,.container,.cta,.toc-area,.toc-area__content.toc,.question {
         width: 100%;
         padding: 10px;
+    }
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .toc-area,.concept,.contact-form {
+        width: 100%;
+        align-items: center;
     }
 }
 
@@ -286,7 +362,7 @@ summary {
 footer {
     background: #f1f4f8;
     padding: 30px;
-    color: #5b6475;
+    xSdSSDzcolor: #5b6475;
 }
 
 /* Mobile Responsive */
